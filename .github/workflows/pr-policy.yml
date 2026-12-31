@@ -1,0 +1,152 @@
+name: PR Policy & Recipe Validation
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  policy-and-recipes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install validation dependencies
+        run: python -m pip install --no-cache-dir -r .admin/src/requirements.txt jsonschema
+
+      - name: Enforce PR policy and validate recipes
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_ACTOR: ${{ github.actor }}
+          BASE_REF: ${{ github.base_ref }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          import jsonschema
+          import yaml
+
+          CATEGORIES = {
+              "APPETIZERS", "BREAKFAST", "COOKWARE", "DESSERTS",
+              "DRINKS", "ENTREES", "SAUCES", "SIDES", "SNACKS",
+          }
+          BOTS = {"renovate[bot]", "dependabot[bot]"}
+          errors = []
+
+          event = os.environ.get("EVENT_NAME", "")
+          actor = os.environ.get("PR_ACTOR", "")
+          body = os.environ.get("PR_BODY", "") or ""
+          base_ref = os.environ.get("BASE_REF", "main") or "main"
+
+          if event == "pull_request" and actor not in BOTS:
+              if not re.search(r"(?i)\b(?:closes|fixes|resolves|relates\s+to)\s+#\d+", body):
+                  errors.append(
+                      "PR body must reference an issue (e.g. 'Closes #123' or 'Relates to #123') created from an issue template."
+                  )
+
+          diff_out = subprocess.check_output(
+              ["git", "diff", "--name-status", f"origin/{base_ref}...HEAD"],
+              text=True,
+          ).splitlines()
+
+          added_recipes = []
+          modified_recipes = []
+          infra_changes = []
+
+          for line in diff_out:
+              parts = line.split("\t")
+              if len(parts) < 2:
+                  continue
+              status = parts[0]
+              path = parts[-1]
+              top = path.split("/", 1)[0]
+              if top in (".admin", ".github"):
+                  infra_changes.append(path)
+              if top in CATEGORIES and path.endswith(".md"):
+                  if status.startswith("A"):
+                      added_recipes.append(path)
+                  elif status.startswith(("M", "R")):
+                      modified_recipes.append(path)
+
+          if len(added_recipes) > 1:
+              errors.append(
+                  f"Policy violation: at most 1 new recipe per PR (found {len(added_recipes)}: {', '.join(added_recipes)})."
+              )
+
+          if added_recipes and infra_changes:
+              errors.append(
+                  "Policy violation: keep new recipe PRs separate from .admin/ and .github/ administrative changes."
+              )
+
+          schema = json.loads(Path(".admin/schema/recipe.schema.json").read_text(encoding="utf-8"))
+
+          def validate_recipe(path_str: str, require_frontmatter: bool):
+              p = Path(path_str)
+              if not p.exists():
+                  return
+              text = p.read_text(encoding="utf-8", errors="ignore")
+              fm_match = re.match(r"^---\n(.*?)\n---\n", text, re.DOTALL)
+              if not fm_match:
+                  if require_frontmatter:
+                      errors.append(f"{path_str}: missing required YAML frontmatter.")
+                  return
+              try:
+                  data = yaml.safe_load(fm_match.group(1))
+              except Exception as exc:
+                  errors.append(f"{path_str}: invalid YAML frontmatter ({exc}).")
+                  return
+              if isinstance(data, dict) and hasattr(data.get("date"), "isoformat"):
+                  data["date"] = data["date"].isoformat()
+              try:
+                  jsonschema.validate(instance=data, schema=schema)
+              except jsonschema.ValidationError as exc:
+                  errors.append(f"{path_str}: frontmatter schema error: {exc.message}")
+              if not re.search(r"(?i)^##\s+Ingredients\b", text, re.MULTILINE):
+                  errors.append(f"{path_str}: missing '## Ingredients' section.")
+              if not re.search(r"(?i)^##\s+Instructions\b", text, re.MULTILINE):
+                  errors.append(f"{path_str}: missing '## Instructions' section.")
+
+          for r in added_recipes:
+              validate_recipe(r, require_frontmatter=True)
+          for r in modified_recipes:
+              validate_recipe(r, require_frontmatter=False)
+
+          if errors:
+              for e in errors:
+                  print(f"::error::{e}")
+              sys.exit(1)
+
+          print("All PR policy and recipe validation checks passed.")
+          PY
+
+  python-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Install Python dependencies and check syntax
+        run: |
+          python -m pip install --no-cache-dir -r .admin/src/requirements.txt
+          python -m py_compile .admin/src/*.py
