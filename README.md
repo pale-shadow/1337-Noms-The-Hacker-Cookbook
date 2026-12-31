@@ -1,6 +1,11 @@
 # 1337-Noms-The-Hacker-Cookbook
 
-[![License: CC BY-ND 4.0 DEED](https://img.shields.io/badge/license-CC--4.0--ND-lightgrey)](https://creativecommons.org/licenses/by-nd/4.0/)
+[![Lint markdown](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/actions/workflows/markdown.yml/badge.svg)](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/actions/workflows/markdown.yml)
+[![PR Policy & Recipe Validation](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/actions/workflows/pr-policy.yml/badge.svg)](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/actions/workflows/pr-policy.yml)
+[![License: CC BY-ND 4.0](https://img.shields.io/badge/License-CC_BY--ND_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nd/4.0/)
+[![Schema: JSON Schema 2020-12](https://img.shields.io/badge/schema-JSON_Schema_2020--12-blue)](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/.admin/schema/recipe.schema.json)
+[![Open Issues](https://img.shields.io/github/issues/pale-shadow/1337-Noms-The-Hacker-Cookbook)](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/issues)
+[![Pull Requests](https://img.shields.io/github/issues-pr/pale-shadow/1337-Noms-The-Hacker-Cookbook)](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/pulls)
 
 ![hacked](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/.admin/images/hacked.jpg?raw=true)
 
