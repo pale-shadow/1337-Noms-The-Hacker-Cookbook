@@ -1,0 +1,85 @@
+# REUSE / SPDX Split-License Configuration
+# https://reuse.software/spec-3.2/
+
+version = 1
+SPDX-PackageName = "1337-Noms-The-Hacker-Cookbook"
+SPDX-PackageSupplier = "Franklin Diaz <https://github.com/devsecfranklin>"
+SPDX-PackageDownloadLocation = "https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook"
+
+# 1. Recipes, prose, contributor photos, and compiled book editions -> CC-BY-ND-4.0
+[[annotations]]
+path = [
+    "APPETIZERS/**",
+    "BREAKFAST/**",
+    "COOKWARE/**",
+    "DESSERTS/**",
+    "DRINKS/**",
+    "ENTREES/**",
+    "SAUCES/**",
+    "SIDES/**",
+    "SNACKS/**",
+    "CREDITS.md",
+    "README.md",
+    "hacker_cookbook.pdf",
+    ".admin/images/**",
+    ".admin/latex/**",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2016-2026 Franklin Diaz and the 1337 Noms Contributors"
+SPDX-License-Identifier = "CC-BY-ND-4.0"
+
+# 2. First-party software, schemas, templates, skills, agent manifests & CI -> MIT
+[[annotations]]
+path = [
+    ".admin/Makefile.am",
+    ".admin/README.md",
+    ".admin/SECURITY.md",
+    ".admin/CONTRIBUTING.md",
+    ".admin/bootstrap.sh",
+    ".admin/configure.ac",
+    ".admin/bin/**",
+    ".admin/docs/**",
+    ".admin/schema/**",
+    ".admin/src/**",
+    ".admin/templates/**",
+    ".gemini/**",
+    ".github/**",
+    ".gitattributes",
+    ".gitignore",
+    ".vscode/**",
+    ".whitesource",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    "llms.txt",
+    "REUSE.toml",
+    "skills/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2016-2026 Franklin Diaz and the 1337 Noms Contributors"
+SPDX-License-Identifier = "MIT"
+
+# 3. Third-party bundled Autotools LaTeX macros -> GPL-2.0-or-later
+[[annotations]]
+path = [".admin/aclocal/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2004 Boretti Mathieu"
+SPDX-License-Identifier = "GPL-2.0-or-later"
+
+# 4. Third-party bundled ifmtarg.tex -> LPPL-1.3c
+[[annotations]]
+path = [".admin/latex/ifmtarg.tex"]
+precedence = "override"
+SPDX-FileCopyrightText = "1996-2000 Peter Wilson and Donald Arseneau"
+SPDX-License-Identifier = "LPPL-1.3c"
+
+# 5. Third-party stock category illustrations -> Pexels License carve-out
+[[annotations]]
+path = [
+    "**/images/pexels-photo-*.jpg",
+    "SIDES/images/food-vegetables-italian-restaurant.jpg",
+    "SNACKS/images/popcorn-cinema-ticket-film-122434.jpg",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Pexels Contributors"
+SPDX-License-Identifier = "LicenseRef-Pexels"
