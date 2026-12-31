@@ -11,6 +11,7 @@
 - [Recipe Skeleton Template](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/.admin/templates/recipe_skel.md): Starter Markdown template for new recipes
 - [Contributing Guide](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/.admin/CONTRIBUTING.md): Issue-First submission workflow and PR policy
 - [Credits](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/CREDITS.md): Recipe contributor attribution table
+- [Backfill Frontmatter Agent Skill](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/skills/backfill-frontmatter/SKILL.md): Read-only auditor and safe workflow for migrating legacy frontmatter-free recipes
 
 ## Recipe Categories
 

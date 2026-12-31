@@ -17,6 +17,7 @@ Community-compiled hacker cookbook (`pale-shadow/1337-Noms-The-Hacker-Cookbook`,
 | `skills/submit-recipe/` | Portable agent skill (`SKILL.md`) and validator (`scripts/validate_submission.py`) for machine-assisted recipe submissions |
 | `skills/triage-recipe-issue/` | Portable agent skill (`SKILL.md`) and converter (`scripts/issue_to_recipe.py`) for turning `New Recipe` issues into PRs |
 | `CREDITS.md` | Contributor attribution table |
+| `skills/backfill-frontmatter/` | Portable agent skill (`SKILL.md`) and read-only auditor (`scripts/audit_legacy_recipes.py`) for backfilling legacy YAML frontmatter |
 
 ## Route by task
 
@@ -27,6 +28,7 @@ Community-compiled hacker cookbook (`pale-shadow/1337-Noms-The-Hacker-Cookbook`,
 | editing repo docs, CI, or tooling | open a `Maintenance / Improvement` issue and keep changes separate from recipe PRs | `markdownlint` + `python3 -m py_compile .admin/src/*.py` |
 | building the LaTeX book | [.admin/latex/](.admin/latex/) and [.admin/Makefile.am](.admin/Makefile.am) | `.admin/bin/generate_book.sh` |
 | deep repo architecture context | [.gemini/CONTEXT.md](.gemini/CONTEXT.md) | current directory tree |
+| backfilling legacy recipe YAML frontmatter | follow [skills/backfill-frontmatter/SKILL.md](skills/backfill-frontmatter/SKILL.md) and run `skills/backfill-frontmatter/scripts/audit_legacy_recipes.py` | `skills/submit-recipe/scripts/validate_submission.py` + `markdownlint` |
 
 ## Core rules
 
