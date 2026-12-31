@@ -1,6 +1,7 @@
 {
     "default": true,
     "MD013": false,
+    "MD025": { "front_matter_title": "" },
     "MD029": { "style": "ordered" },
     "MD033": false,
     "MD041": false,
