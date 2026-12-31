@@ -13,11 +13,6 @@ hardware:
 - blender
 ---
 
-## Ingredients
-
-* ## Instructions
-
-1.
 # jcase's LowCarb Alabama White BBQ Sauce Recipe
 
 Goes best on chicken. Cook chicken on a smoker, dip in sauce. Goes great

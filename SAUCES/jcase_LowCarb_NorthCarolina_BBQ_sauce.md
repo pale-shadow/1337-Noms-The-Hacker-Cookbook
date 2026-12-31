@@ -16,11 +16,6 @@ hardware:
 - mixing bowl
 ---
 
-## Ingredients
-
-* ## Instructions
-
-1.
 # jcase's LowCarb North Carolina BBQ Sauce Recipe
 
 This sauce is a North Carolina inspired mop sauce, a thin tomato and

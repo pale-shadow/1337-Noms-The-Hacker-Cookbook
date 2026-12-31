@@ -18,11 +18,6 @@ hardware:
 - plate
 ---
 
-## Ingredients
-
-* ## Instructions
-
-1.
 # Dual Core's Plausible Deniability
 
 **Serving Size:** Time Travel, **Calories:** Hackerman

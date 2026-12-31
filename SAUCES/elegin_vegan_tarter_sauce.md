@@ -16,11 +16,6 @@ hardware:
 - spoon
 ---
 
-## Ingredients
-
-* ## Instructions
-
-1.
 # Elegin Vegan Tarter Sauce
 
 Simple Vegan tarter sauce. Quick and easy.
