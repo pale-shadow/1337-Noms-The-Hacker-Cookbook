@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/.admin/schema/recipe.schema.json",
+  "title": "1337 Noms Recipe Frontmatter",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "prep_time": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "cook_time": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "yield": {
+      "type": "string"
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "hardware": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": ["title", "author", "date"],
+  "additionalProperties": false
+}
