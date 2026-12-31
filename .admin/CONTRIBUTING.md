@@ -2,7 +2,7 @@
 
 Welcome! This is a community-compiled collection of recipes from around the hacker community.
 
-By submitting a recipe, you release it under the repository's [LICENSE](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/LICENSE) (CC BY-ND 4.0). Any proceeds from printed editions go to a charitable cause chosen by the maintainers.
+By submitting a recipe, you retain copyright in your original work and release it under [CC BY-ND 4.0](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/LICENSE), while granting project maintainers and contributors permission to format, lint, add metadata, submit errata PRs across GitHub forks, and publish your recipe in compiled PDF and web editions of the cookbook. First-party code, scripts, schemas, and CI workflows are licensed under the [MIT License](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/LICENSES/MIT.txt) (see [REUSE.toml](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/REUSE.toml)). Any proceeds from printed editions go to a charitable cause chosen by the maintainers.
 
 ## Submission Policy (Issue-First)
 

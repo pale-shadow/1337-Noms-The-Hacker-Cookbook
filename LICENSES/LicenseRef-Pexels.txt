@@ -1,0 +1,7 @@
+Pexels License Reference
+
+Stock photographs used as chapter/category illustrations (e.g., `pexels-photo-*.jpg`,
+`SIDES/images/food-vegetables-italian-restaurant.jpg`, and
+`SNACKS/images/popcorn-cinema-ticket-film-122434.jpg`) are third-party works
+distributed under the Pexels License (https://www.pexels.com/license/) and are
+not claimed or relicensed under CC-BY-ND-4.0 by the cookbook maintainers.

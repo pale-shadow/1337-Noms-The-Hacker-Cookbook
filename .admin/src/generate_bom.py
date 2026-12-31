@@ -1,3 +1,6 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2016-2026 Franklin Diaz and the 1337 Noms Contributors
+# SPDX-License-Identifier: MIT
 """
 Parses recipe markdown files to generate a consolidated Bill of Materials (BOM).
 Automatically scans top-level recipe directories (e.g., APPETIZERS, BREAKFAST) 
