@@ -5,6 +5,7 @@
 ## Machine-Readable Entry Points
 
 - [AGENTS.md](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/AGENTS.md): Canonical routing table and rules for AI coding agents
+- [Submit Recipe Agent Skill](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/skills/submit-recipe/SKILL.md): Step-by-step portable skill and validation script for agents submitting recipes on behalf of humans
 - [Recipe Frontmatter Schema](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/.admin/schema/recipe.schema.json): JSON Schema Draft 2020-12 contract for recipe YAML frontmatter
 - [Recipe Skeleton Template](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/.admin/templates/recipe_skel.md): Starter Markdown template for new recipes
 - [Contributing Guide](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/.admin/CONTRIBUTING.md): Issue-First submission workflow and PR policy

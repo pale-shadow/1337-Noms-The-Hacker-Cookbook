@@ -62,9 +62,11 @@ Below the frontmatter, include:
 - `## Instructions` as a numbered list (`1.`, `2.`, `3.`).
 - Optional `## Tips` or drink pairings.
 
-## Machine-Readable Schema
+## Machine-Readable Schema & Agent Skill
 
 The formal validation contract for recipe frontmatter lives at [.admin/schema/recipe.schema.json](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/.admin/schema/recipe.schema.json). Contributors, CI, and automation tooling (including `.admin/src/populate_frontmatter.py`) target this schema.
+
+AI agents submitting recipes on behalf of humans should follow the portable skill at [skills/submit-recipe/SKILL.md](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/skills/submit-recipe/SKILL.md) and run `skills/submit-recipe/scripts/validate_submission.py` before opening a PR.
 
 ## Maintainers
 
