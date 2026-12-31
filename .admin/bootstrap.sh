@@ -1,7 +1,7 @@
-#!/usr/bin/env bash                                                                                      
-#                                                                                                        
-# SPDX-FileCopyrightText: ©2023-2026 franklin <smoooth.y62wj@passmail.net>                                    
-#                                                                                                        
+#!/usr/bin/env bash
+#
+# SPDX-FileCopyrightText: 2016-2026 Franklin Diaz and the 1337 Noms Contributors
+#
 # SPDX-License-Identifier: MIT
 
 # ChangeLog:

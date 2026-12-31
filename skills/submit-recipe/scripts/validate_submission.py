@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2016-2026 Franklin Diaz and the 1337 Noms Contributors
+# SPDX-License-Identifier: MIT
 """Validate a recipe Markdown submission against repo schema and structure rules."""
 
 from __future__ import annotations

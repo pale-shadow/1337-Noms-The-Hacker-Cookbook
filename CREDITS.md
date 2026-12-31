@@ -1,6 +1,6 @@
 # Credits
 
-- [This link shows exactly who did and did not contribute on this project](https://github.com/DEAD10C5/1337-Noms-The-Hacker-Cookbook/graphs/contributors)
+- [This link shows everyone who has contributed via GitHub](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/graphs/contributors)
 
 These folks have added their recipes to the project, and their names to this file:
 
@@ -55,3 +55,9 @@ These folks have added their recipes to the project, and their names to this fil
 - @kamikazi (Chicken Chili in CaCl2) - Val's Chicken Chili
 - @Gr4vy (Gr4vy) - Corn Mac n Cheese
 - @madstringer (Jason Simons) - 7-Pepper Pork Green Chili
+- Chris Kubecka (@SecEvangelism) & @1Dark1 - Vegas Grasshopper Drink
+
+## Third-Party Media & Tooling Notices
+
+- **Stock Photography:** Chapter/category header illustrations (`pexels-photo-*.jpg`, `SIDES/images/food-vegetables-italian-restaurant.jpg`, and `SNACKS/images/popcorn-cinema-ticket-film-122434.jpg`) are third-party works courtesy of [Pexels](https://www.pexels.com/license/) contributors and are not claimed under `CC BY-ND 4.0`.
+- **Bundled TeX & Autotools Macros:** `.admin/latex/ifmtarg.tex` is copyright Peter Wilson & Donald Arseneau (`LPPL-1.3c+`); `.admin/aclocal/latex*.m4` macros are copyright Boretti Mathieu (`GPL-2.0-or-later`). Full license texts live under `LICENSES/` and mappings in `REUSE.toml`.
