@@ -1,87 +1,67 @@
-# The Hacker Cookbook
+# Contributing to 1337 Noms: The Hacker Cookbook
 
-This is a collaborative effort. The goal is to collect recipes for an
-eclectic mix of dishes from around the hacker community. Tell us about
-your favorite recipe or something you like to make with your own unique
-twist. Feel free to include a recommendation for booze pairing.
+Welcome! This is a community-compiled collection of recipes from around the hacker community.
 
-General questions should be directed to the maintainers:
+By submitting a recipe, you release it under the repository's [LICENSE](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/LICENSE) (CC BY-ND 4.0). Any proceeds from printed editions go to a charitable cause chosen by the maintainers.
 
-* [\@iheartmalware](https://twitter.com/iheartmalware)
-* [\@thedevilsvoice](https://twitter.com/thedevilsvoice)
+## Which Path? (30 Seconds)
 
-* We can\'t promise that all submissions will be included in the final printed book.
-* We do plan to leave this repo up indefinitely.
-* We intend to give any proceeds to a charitable cause of our choosing.
+### Option 1: New to GitHub — Open a Recipe Issue
 
-## Submissions
+1. Open the [Issues tab](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/issues/new/choose).
+2. Click **Get Started** next to **New Recipe**.
+3. Fill in the form fields (title, handle/name, category, times, ingredients, and numbered instructions).
+4. Submit the issue. Maintainers or automation will convert it into a Markdown recipe file.
 
-You are releasing the rights to your work under the [included
-LICENSE](https://github.com/DEAD10C5/1337-Noms-The-Hacker-Cookbook/blob/main/LICENSE.md)
+### Option 2: Comfortable with Git — Open a Pull Request
 
-## Ways to Submit
+1. Fork and clone [pale-shadow/1337-Noms-The-Hacker-Cookbook](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook), then create a feature branch.
+2. Copy [.admin/templates/recipe_skel.md](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/.admin/templates/recipe_skel.md) into the matching category folder (`APPETIZERS/`, `BREAKFAST/`, `COOKWARE/`, `DESSERTS/`, `DRINKS/`, `ENTREES/`, `SAUCES/`, `SIDES/`, or `SNACKS/`) using `<handle>_<dish_name>.md`.
+3. Add any optional photos to that category's `images/` directory and link them from your recipe.
+4. Add yourself to [CREDITS.md](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/CREDITS.md).
+5. Open a Pull Request against `main` and make sure the `Lint markdown` check passes.
 
-There are two main ways to add your recipe to this repository.
+## Recipe Format
 
-### Option One: Create an Issue
+Every recipe is a Markdown (`.md`) file with YAML frontmatter at the top:
 
-This is going to be the preferred path for most users.
+```yaml
+---
+title: "Your Dish Name"
+author: "@yourhandle"
+date: "YYYY-MM-DD"
+prep_time: 15
+cook_time: 30
+yield: "4 servings"
+difficulty: "low"
+tags:
+  - tag-one
+hardware:
+  - skillet
+---
+```
 
-1. Please find the [issues
-    tab](https://github.com/DEAD10C5/1337-Noms-The-Hacker-Cookbook/issues)
-    in the main page of the repo.
-2. Click the green \"New Issues\" button.
-3. Click the green \"Get Started\" button to add your recipe.
+- `title`: Recipe name (required).
+- `author`: Your handle or name for attribution (required).
+- `date`: Submission date in `YYYY-MM-DD` format (required).
+- `prep_time` / `cook_time`: Whole minutes (`integer >= 0`).
+- `yield`: Servings or output quantity (e.g., `"2 large bowls"`).
+- `difficulty`: One of `"low"`, `"medium"`, or `"high"`.
+- `tags`: Short keywords for search and indexing.
+- `hardware`: Key kitchen gear needed (blender, Dutch oven, smoker, etc.).
 
-Use the guide below when deciding what to include in your submission.
+Below the frontmatter, include:
 
-### Option Two: Create a Pull Request
+- An `# H1` title and optional short intro/story.
+- `## Ingredients` as a bulleted list (include Metric and Imperial units when convenient).
+- `## Instructions` as a numbered list (`1.`, `2.`, `3.`).
+- Optional `## Tips` or drink pairings.
 
-This path is for folks familiar with GitHub.
+## Machine-Readable Schema
 
-1. Fork the repository.
-2. Clone your fork.
-3. Make a new branch in your fork.
-4. Make changes, commit, and push. Your files should be in .rst format
-and saved under a folder in recipes/\_source/ and then whichever
-category matches. Please include one or two pictures of the preparation
-or completed dish you think would be helpful. Keep it tasteful, save all
-that goatse stuff for your next lemon party.
+The formal validation contract for recipe frontmatter lives at [.admin/schema/recipe.schema.json](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/.admin/schema/recipe.schema.json). Contributors and automation tooling (including `.admin/src/populate_frontmatter.py`) target this schema.
 
-Be sure you add your details to the end of the
-[credits.md](https://github.com/DEAD10C5/1337-Noms-The-Hacker-Cookbook/blob/main/CREDITS.md)
-file. Reach out to
-[\@theDevilsVoice](https://twitter.com/thedevilsvoice) if you need
-technical help.
+## Maintainers
 
-It\'s that simple!
-
-## What to Put in Your Submission
-
-Use this guide when deciding what to include in your submission. Do
-include how you'd like to be credited/identified in your .md file.
-
-### Name of Dish
-
-* Just like it sounds, we have to call the dish something.
-* Choose a category (also OK to add a new category)
-* Create a folder to hold your files.
-* Name it something like \"myname\_dishname\"
-
-### Ingredients
-
-* Please include Metric and Imperial wherever possible
-  * [Conversion to/from English/Metric Measurements]{.title-ref}
-  * Set of steps that explain how to create your dish go in your .md
-    file.
-
-### Photos
-
-* Instructional and/or completed dish should be uploaded to your sub-folder in the repository.
-
-### How should the Dish Be served?
-
-* Temperature
-* Serving tips
-* Beer, wine or drink pairings.
-* Anything that gives it the finishing touch.
+- `@theDevilsVoice` (`devsecfranklin`)
+- `@iHeartMalware`

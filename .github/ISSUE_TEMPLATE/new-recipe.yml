@@ -1,0 +1,124 @@
+name: New Recipe
+description: "Submit a new recipe to 1337 Noms: The Hacker Cookbook"
+title: "[Recipe] "
+labels:
+  - new recipe
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing to **1337 Noms: The Hacker Cookbook**!
+        This form is structured so maintainers and automation can convert your submission directly into Markdown.
+  - type: input
+    id: title
+    attributes:
+      label: Recipe Title
+      placeholder: "e.g., Two-Serving Pork Pozole Blanco"
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Author / Handle
+      description: How you would like to be credited in the cookbook and CREDITS.md.
+      placeholder: "e.g., @theDevilsVoice"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - APPETIZERS
+        - BREAKFAST
+        - COOKWARE
+        - DESSERTS
+        - DRINKS
+        - ENTREES
+        - SAUCES
+        - SIDES
+        - SNACKS
+    validations:
+      required: true
+  - type: input
+    id: prep_time
+    attributes:
+      label: Prep Time (minutes)
+      placeholder: "15"
+    validations:
+      required: false
+  - type: input
+    id: cook_time
+    attributes:
+      label: Cook Time (minutes)
+      placeholder: "45"
+    validations:
+      required: false
+  - type: input
+    id: yield
+    attributes:
+      label: Yield / Servings
+      placeholder: "e.g., 4 servings"
+    validations:
+      required: false
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Difficulty
+      options:
+        - low
+        - medium
+        - high
+    validations:
+      required: false
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      description: Comma-separated keywords.
+      placeholder: "e.g., soup, pork, mexican, meal-prep"
+    validations:
+      required: false
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware / Equipment
+      description: Comma-separated kitchen gear needed.
+      placeholder: "e.g., blender, Dutch oven"
+    validations:
+      required: false
+  - type: textarea
+    id: description
+    attributes:
+      label: Story / Intro
+      description: Optional short note about the dish.
+    validations:
+      required: false
+  - type: textarea
+    id: ingredients
+    attributes:
+      label: Ingredients
+      description: Use a bulleted list (`- `). Include measurements where possible.
+      placeholder: |
+        - 1 lb protein
+        - 1 tsp kosher salt
+    validations:
+      required: true
+  - type: textarea
+    id: instructions
+    attributes:
+      label: Instructions
+      description: Use a numbered list (`1.`, `2.`, `3.`).
+      placeholder: |
+        1. Prep ingredients.
+        2. Cook until done.
+        3. Serve hot.
+    validations:
+      required: true
+  - type: textarea
+    id: tips
+    attributes:
+      label: Serving Tips / Pairings
+      description: Optional storage tips, substitutions, or drink pairings.
+    validations:
+      required: false
