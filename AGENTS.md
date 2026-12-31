@@ -14,13 +14,14 @@ Community-compiled hacker cookbook (`pale-shadow/1337-Noms-The-Hacker-Cookbook`,
 | `.admin/CONTRIBUTING.md` & `.github/CONTRIBUTING.md` | Contributor guide and Issue-First submission policy |
 | `.github/ISSUE_TEMPLATE/` | Structured GitHub Issue Forms (`new-recipe.yml`, `maintenance.yml`, `config.yml`) |
 | `.github/workflows/` | CI workflows (`markdown.yml`, `pr-policy.yml`) |
+| `skills/submit-recipe/` | Portable agent skill (`SKILL.md`) and validator (`scripts/validate_submission.py`) for machine-assisted recipe submissions |
 | `CREDITS.md` | Contributor attribution table |
 
 ## Route by task
 
 | If | Go to | Then verify with |
 | --- | --- | --- |
-| adding a new recipe | open a `New Recipe` issue first, then copy [.admin/templates/recipe_skel.md](.admin/templates/recipe_skel.md) | `markdownlint` + [.admin/schema/recipe.schema.json](.admin/schema/recipe.schema.json) |
+| adding a new recipe | follow [skills/submit-recipe/SKILL.md](skills/submit-recipe/SKILL.md) (open a `New Recipe` issue first, then copy [.admin/templates/recipe_skel.md](.admin/templates/recipe_skel.md)) | `skills/submit-recipe/scripts/validate_submission.py` + `markdownlint` |
 | editing repo docs, CI, or tooling | open a `Maintenance / Improvement` issue and keep changes separate from recipe PRs | `markdownlint` + `python3 -m py_compile .admin/src/*.py` |
 | building the LaTeX book | [.admin/latex/](.admin/latex/) and [.admin/Makefile.am](.admin/Makefile.am) | `.admin/bin/generate_book.sh` |
 | deep repo architecture context | [.gemini/CONTEXT.md](.gemini/CONTEXT.md) | current directory tree |
