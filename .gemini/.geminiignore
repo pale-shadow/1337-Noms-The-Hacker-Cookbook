@@ -13,10 +13,9 @@
 venv/
 .venv/
 __pycache__/
-*.pyc
+*.py[cod]
 
-# Docker & Admin
-.admin/docker/.data/
+# Autotools & Admin
 .admin/Makefile.in
 config.log
 config.status

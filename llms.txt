@@ -1,0 +1,30 @@
+# 1337 Noms: The Hacker Cookbook
+
+> Community-compiled hacker cookbook (Markdown recipes + LaTeX PDF build) licensed under CC BY-ND 4.0.
+
+## Machine-Readable Entry Points
+
+- [AGENTS.md](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/AGENTS.md): Canonical routing table and rules for AI coding agents
+- [Recipe Frontmatter Schema](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/.admin/schema/recipe.schema.json): JSON Schema Draft 2020-12 contract for recipe YAML frontmatter
+- [Recipe Skeleton Template](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/.admin/templates/recipe_skel.md): Starter Markdown template for new recipes
+- [Contributing Guide](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/.admin/CONTRIBUTING.md): Issue-First submission workflow and PR policy
+- [Credits](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/CREDITS.md): Recipe contributor attribution table
+
+## Recipe Categories
+
+- `APPETIZERS/`
+- `BREAKFAST/`
+- `COOKWARE/`
+- `DESSERTS/`
+- `DRINKS/`
+- `ENTREES/`
+- `SAUCES/`
+- `SIDES/`
+- `SNACKS/`
+
+## Governance & CI
+
+- [New Recipe Issue Form](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/.github/ISSUE_TEMPLATE/new-recipe.yml)
+- [Maintenance Issue Form](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/.github/ISSUE_TEMPLATE/maintenance.yml)
+- [PR Policy & Recipe Validation Workflow](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/.github/workflows/pr-policy.yml)
+- [Markdown Lint Workflow](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/.github/workflows/markdown.yml)
