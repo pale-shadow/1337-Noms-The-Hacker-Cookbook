@@ -301,3 +301,6 @@ TSWLatexianTemp*
 *.spl
 
 *.temp
+
+__pycache__/
+*.py[cod]

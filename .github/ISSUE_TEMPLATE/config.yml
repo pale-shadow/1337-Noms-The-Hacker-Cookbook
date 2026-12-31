@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Contributing Guide
+    url: https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/.admin/CONTRIBUTING.md
+    about: Read the 30-second recipe submission and PR policy guide.

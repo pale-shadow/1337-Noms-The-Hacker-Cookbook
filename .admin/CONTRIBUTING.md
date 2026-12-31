@@ -1,87 +1,72 @@
-# The Hacker Cookbook
+# Contributing to 1337 Noms: The Hacker Cookbook
 
-This is a collaborative effort. The goal is to collect recipes for an
-eclectic mix of dishes from around the hacker community. Tell us about
-your favorite recipe or something you like to make with your own unique
-twist. Feel free to include a recommendation for booze pairing.
+Welcome! This is a community-compiled collection of recipes from around the hacker community.
 
-General questions should be directed to the maintainers:
+By submitting a recipe, you release it under the repository's [LICENSE](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/LICENSE) (CC BY-ND 4.0). Any proceeds from printed editions go to a charitable cause chosen by the maintainers.
 
-* [\@iheartmalware](https://twitter.com/iheartmalware)
-* [\@thedevilsvoice](https://twitter.com/thedevilsvoice)
+## Submission Policy (Issue-First)
 
-* We can\'t promise that all submissions will be included in the final printed book.
-* We do plan to leave this repo up indefinitely.
-* We intend to give any proceeds to a charitable cause of our choosing.
+- **Every PR must link to an issue** (`Closes #<number>` or `Relates to #<number>`) created with the matching GitHub Issue Template.
+- **One recipe per PR.** Do not bundle multiple new recipes into a single PR, and keep recipe submissions separate from `.admin/` or `.github/` administrative changes.
 
-## Submissions
+## Which Path? (30 Seconds)
 
-You are releasing the rights to your work under the [included
-LICENSE](https://github.com/DEAD10C5/1337-Noms-The-Hacker-Cookbook/blob/main/LICENSE.md)
+### Option 1: New to GitHub — Open a Recipe Issue
 
-## Ways to Submit
+1. Open the [New Issue chooser](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/issues/new/choose).
+2. Click **Get Started** next to **New Recipe**.
+3. Fill in the form fields (title, handle/name, category, times, ingredients, and numbered instructions).
+4. Submit the issue. Maintainers or automation will convert it into a Markdown recipe PR.
 
-There are two main ways to add your recipe to this repository.
+### Option 2: Comfortable with Git — Issue + Pull Request
 
-### Option One: Create an Issue
+1. Open a **New Recipe** issue using the [New Issue chooser](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/issues/new/choose) first and note the issue number.
+2. Fork and clone [pale-shadow/1337-Noms-The-Hacker-Cookbook](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook), then create a branch for your single recipe.
+3. Copy [.admin/templates/recipe_skel.md](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/.admin/templates/recipe_skel.md) into the matching category folder (`APPETIZERS/`, `BREAKFAST/`, `COOKWARE/`, `DESSERTS/`, `DRINKS/`, `ENTREES/`, `SAUCES/`, `SIDES/`, or `SNACKS/`) using `<handle>_<dish_name>.md`.
+4. Add any optional photos to that category's `images/` directory and add yourself to [CREDITS.md](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/CREDITS.md).
+5. Open a Pull Request against `main` using the PR template, include `Closes #<issue-number>`, and ensure all CI checks (`Lint markdown` and `PR Policy & Recipe Validation`) pass.
 
-This is going to be the preferred path for most users.
+## Recipe Format
 
-1. Please find the [issues
-    tab](https://github.com/DEAD10C5/1337-Noms-The-Hacker-Cookbook/issues)
-    in the main page of the repo.
-2. Click the green \"New Issues\" button.
-3. Click the green \"Get Started\" button to add your recipe.
+Every recipe is a Markdown (`.md`) file with YAML frontmatter at the top:
 
-Use the guide below when deciding what to include in your submission.
+```yaml
+---
+title: "Your Dish Name"
+author: "@yourhandle"
+date: "YYYY-MM-DD"
+prep_time: 15
+cook_time: 30
+yield: "4 servings"
+difficulty: "low"
+tags:
+  - tag-one
+hardware:
+  - skillet
+---
+```
 
-### Option Two: Create a Pull Request
+- `title`: Recipe name (required).
+- `author`: Your handle or name for attribution (required).
+- `date`: Submission date in `YYYY-MM-DD` format (required).
+- `prep_time` / `cook_time`: Whole minutes (`integer >= 0`).
+- `yield`: Servings or output quantity (e.g., `"2 large bowls"`).
+- `difficulty`: One of `"low"`, `"medium"`, or `"high"`.
+- `tags`: Short keywords for search and indexing.
+- `hardware`: Key kitchen gear needed (blender, Dutch oven, smoker, etc.).
 
-This path is for folks familiar with GitHub.
+Below the frontmatter, include:
 
-1. Fork the repository.
-2. Clone your fork.
-3. Make a new branch in your fork.
-4. Make changes, commit, and push. Your files should be in .rst format
-and saved under a folder in recipes/\_source/ and then whichever
-category matches. Please include one or two pictures of the preparation
-or completed dish you think would be helpful. Keep it tasteful, save all
-that goatse stuff for your next lemon party.
+- An `# H1` title and optional short intro/story.
+- `## Ingredients` as a bulleted list (include Metric and Imperial units when convenient).
+- `## Instructions` as a numbered list (`1.`, `2.`, `3.`).
+- Optional `## Tips` or drink pairings.
 
-Be sure you add your details to the end of the
-[credits.md](https://github.com/DEAD10C5/1337-Noms-The-Hacker-Cookbook/blob/main/CREDITS.md)
-file. Reach out to
-[\@theDevilsVoice](https://twitter.com/thedevilsvoice) if you need
-technical help.
+## Machine-Readable Schema
 
-It\'s that simple!
+The formal validation contract for recipe frontmatter lives at [.admin/schema/recipe.schema.json](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/.admin/schema/recipe.schema.json). Contributors, CI, and automation tooling (including `.admin/src/populate_frontmatter.py`) target this schema.
 
-## What to Put in Your Submission
+## Maintainers
 
-Use this guide when deciding what to include in your submission. Do
-include how you'd like to be credited/identified in your .md file.
-
-### Name of Dish
-
-* Just like it sounds, we have to call the dish something.
-* Choose a category (also OK to add a new category)
-* Create a folder to hold your files.
-* Name it something like \"myname\_dishname\"
-
-### Ingredients
-
-* Please include Metric and Imperial wherever possible
-  * [Conversion to/from English/Metric Measurements]{.title-ref}
-  * Set of steps that explain how to create your dish go in your .md
-    file.
-
-### Photos
-
-* Instructional and/or completed dish should be uploaded to your sub-folder in the repository.
-
-### How should the Dish Be served?
-
-* Temperature
-* Serving tips
-* Beer, wine or drink pairings.
-* Anything that gives it the finishing touch.
+- `@theDevilsVoice` (`devsecfranklin`)
+- `@iHeartMalware`

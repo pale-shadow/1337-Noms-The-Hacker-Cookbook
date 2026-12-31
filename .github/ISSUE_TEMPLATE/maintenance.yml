@@ -1,0 +1,36 @@
+name: Maintenance / Improvement
+description: "Propose a repository, documentation, tooling, or CI improvement"
+title: "[Maintenance] "
+labels:
+  - maintenance
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template for non-recipe changes (documentation, schemas, LaTeX build, scripts, or GitHub Actions).
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What needs to be changed or fixed?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Documentation / Templates
+        - GitHub Actions / CI
+        - Python Tooling (.admin/src)
+        - LaTeX / PDF Build
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: How do we know this is complete?
+    validations:
+      required: false
