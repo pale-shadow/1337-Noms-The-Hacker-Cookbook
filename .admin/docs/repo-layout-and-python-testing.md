@@ -75,7 +75,20 @@ ruff check .
 pytest --cov=cookbook_tools --cov-report=term-missing --cov-fail-under=85
 ```
 
-## 5. Phased Rollout (Issue-First)
+## 5. GitHub Agents Integration (`/agents`)
 
-1. **Phase 1 — Python Tests & Bug Fixes:** Open a `Maintenance / Improvement` issue to add `pyproject.toml` and `tests/`, fix the `generate_bom.py` and `populate_frontmatter.py` bugs, and wire `ruff` + `pytest --cov` into CI.
-2. **Phase 2 — Layout Refactor:** Open a separate `Maintenance / Improvement` issue to migrate `.admin/src/` to `cookbook_tools/`, `.admin/latex/` to `book/`, deduplicate `CONTRIBUTING.md`, and remove stale artifacts.
+To let GitHub's hosted coding agents (`https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/agents`) turn assigned `new recipe` and `maintenance` issues into policy-compliant PRs automatically:
+
+- **Repository instructions (`.github/copilot-instructions.md`):** Point to `AGENTS.md` as the single source of truth and restate mandatory gates (Issue-First `Closes #N` / `Relates to #N`, 1 recipe per PR, no mixing recipes with tooling/CI changes, human attribution rules, and local `markdownlint` + `pytest` verification).
+- **Path-scoped instructions (`.github/instructions/`):**
+  - `recipes.instructions.md` (`applyTo` the 9 category folders): enforces `skills/submit-recipe/SKILL.md`, `recipe.schema.json`, and required Markdown headings.
+  - `python.instructions.md` (`applyTo: "**/*.py"`): enforces `ruff check .`, offline `pytest --cov` (mocked Gemini client), and POSIX `.` venv activation.
+- **Pre-provisioned sandbox (`.github/workflows/copilot-setup-steps.yml`):** Pre-installs Python (`pyproject.toml` `[dev]` dependencies: `PyYAML`, `jsonschema`, `google-genai`, `pytest`, `pytest-cov`, `ruff`) and Node `markdownlint-cli` so agent sessions can validate everything offline inside the sandbox.
+- **Role-specific custom agents (`.github/agents/`):**
+  - `recipe-intake.agent.md`: handles `new recipe` issues end-to-end (writes `<CATEGORY>/<handle>_<dish>.md`, runs validator + `markdownlint`, opens single-recipe PR with `Closes #<issue>`).
+  - `cookbook-maintainer.agent.md`: handles `maintenance` issues across `cookbook_tools/`, `tests/`, `book/`, and `.github/` with `ruff` + `pytest --cov`, keeping recipe files untouched.
+
+## 6. Phased Rollout (Issue-First)
+
+1. **Phase 1 — Python Tests, Bug Fixes & GitHub Agents Sandbox:** Open/work under `#155` to add `pyproject.toml`, `tests/`, fix `generate_bom.py` and `populate_frontmatter.py`, wire `ruff` + `pytest --cov` into CI, and add `.github/copilot-instructions.md` + `.github/workflows/copilot-setup-steps.yml`.
+2. **Phase 2 — Layout Refactor & Custom Agents:** Migrate `.admin/src/` to `cookbook_tools/`, `.admin/latex/` to `book/`, deduplicate `CONTRIBUTING.md`, remove stale artifacts, and add `.github/instructions/*.instructions.md` and `.github/agents/*.agent.md` targeting the final paths.
