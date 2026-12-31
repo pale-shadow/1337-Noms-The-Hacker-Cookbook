@@ -19,3 +19,9 @@
 
 * [@thedevilsvoice](https://twitter.com/thedevilsvoice)
 * [@iheartmalware](https://twitter.com/iheartmalware)
+
+## License
+
+* **Recipes, prose, and compiled book editions:** [CC BY-ND 4.0](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/LICENSE)
+* **First-party scripts, schemas, templates, skills, and CI workflows:** [MIT License](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/LICENSES/MIT.txt)
+* **Machine-readable SPDX mapping & third-party notices:** [REUSE.toml](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/blob/main/REUSE.toml) and [LICENSES/](https://github.com/pale-shadow/1337-Noms-The-Hacker-Cookbook/tree/main/LICENSES)

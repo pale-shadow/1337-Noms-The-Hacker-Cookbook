@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2016-2026 Franklin Diaz and the 1337 Noms Contributors
+# SPDX-License-Identifier: MIT
 """
 Reads markdown recipes with empty YAML frontmatter, uses the Gemini API to 
 infer the missing metadata (prep time, cook time, tags, etc.) from the 
